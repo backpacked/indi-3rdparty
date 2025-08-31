@@ -789,6 +789,10 @@ else (LIBRARIES_FOUND)
 message(STATUS "####################################################################################################################################")
 message(STATUS "Not all libraries found, you must build and install all libraries first:")
 
+if (WITH_ASICAM AND NOT ASI_FOUND)
+message(STATUS "libasi was not found and will now be built. Please install libasi first before running cmake again to install indi-asi.")
+endif (WITH_ASICAM AND NOT ASI_FOUND)
+
 if (WITH_QSI AND NOT QSI_FOUND)
 message(STATUS "libqsi was not found and will now be built. Please install libqsi first before running cmake again to install indi-qsi.")
 endif (WITH_QSI AND NOT QSI_FOUND)
